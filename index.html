@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 MIMCO v3.0 - COMPLETO DINÁMICO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .header { background: linear-gradient(90deg, #2c3e50, #34495e); color: white; padding: 1.5rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .tabs { display: flex; background: white; margin: 1rem auto; max-width: 1400px; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .tab-btn { flex: 1; padding: 1rem; background: #f8f9fa; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .tab-btn.active { background: #3498db; color: white; }
+        .tab-content { display: none; background: white; padding: 2rem; max-width: 1400px; margin: 0 auto 2rem; border-radius: 0 0 12px 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .tab-content.active { display: block; }
+        .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+        .progress { background: #ecf0f1; height: 24px; border-radius: 12px; overflow: hidden; margin: 1rem 0; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #3498db, #2980b9); transition: width 0.8s ease; position: relative; }
+        .progress-bar.retraso { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+        .progress-bar::after { content: attr(data-percent); position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: white; font-weight: bold; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; color: #2c3e50; }
+        .alerta { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; padding: 0.8rem; border-radius: 8px; margin: 1rem 0; }
+        button { background: linear-gradient(45deg, #27ae60, #2ecc71); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; margin: 0.5rem 0.2rem 0 0; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(39,174,96,0.4); }
+        button.rojo { background: linear-gradient(45deg, #e74c3c, #c0392b); }
+        .form-group { margin: 1rem 0; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50; }
+        input, select { width: 100%; padding: 0.8rem; border: 2px solid #e1e8ed; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; }
+        input:focus, select:focus { outline: none; border-color: #3498db; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .stat { text-align: center; padding: 1rem; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border-radius: 12px; }
+        .validation { background: linear-gradient(90deg, #27ae60, #2ecc71); color: white; padding: 1.5rem; text-align: center; border-radius: 12px; margin: 2rem auto; max-width: 1400px; font-size: 1.1rem; }
+        .mensaje { padding: 1rem; margin: 1rem 0; border-radius: 8px; font-weight: bold; }
+        .exito { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .prestado { background: #fff3cd; }
+        .disponible { background: #d4edda; }
+        .stock-bajo { color: #e74c3c; font-weight: bold; }
+        .positivo { color: #27ae60; }
+        .negativo { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 MIMCO v3.0 - SISTEMA COMPLETO DINÁMICO</h1>
+        <p><strong>Tesis UNAC 2025</strong> | Producción + Inventarios + Préstamos</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="cambiarTab('produccion')">📊 Producción</button>
+        <button class="tab-btn" onclick="cambiarTab('inventarios')">📦 Inventarios</button>
+        <button class="tab-btn" onclick="cambiarTab('prestamos')">🔄 Préstamos</button>
+        <button class="tab-btn" onclick="cambiarTab('reportes')">📈 Reportes</button>
+    </div>
+
+    <!-- TAB PRODUCCIÓN -->
+    <div id="produccion" class="tab-content active">
+        <div class="dashboard">
+            <div class="card">
+                <h3>📊 Dashboard Estructura A (30Tn | 15/01/2026)</h3>
+                <div class="progress">
+                    <div class="progress-bar" id="progresoEstructuraA" data-percent="21.7%"></div>
+                </div>
+                <p><strong>Estructura A:</strong> <span id="porcEstructuraA">21.7%</span> <span id="tnEstructuraA">(6.5/30 Tn)</span></p>
+                <div id="alertaTiempo" class="alerta" style="display: none;">⚠️ RETRASO: 21.7% a 18 días</div>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Control Áreas (Tn)</h3>
+                <table>
+                    <thead><tr><th>Área</th><th>Acum.</th><th>Total</th><th>%</th><th>Capacidad</th></tr></thead>
+                    <tbody>
+                        <tr><td>Corte</td><td id="corteAvance">2.5</td><td>10.0</td><td id="cortePorc">25%</td><td id="capacidadCorte"><span class="positivo">OK</span></td></tr>
+                        <tr><td>Soldadura</td><td id="soldaduraAvance">1.8</td><td>10.0</td><td id="soldaduraPorc">18%</td><td id="capacidadSoldadura"><span class="positivo">OK</span></td></tr>
+                        <tr><td>Pintura</td><td id="pinturaAvance">2.2</td><td>10.0</td><td id="pinturaPorc">22%</td><td id="capacidadPintura"><span class="positivo">OK</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>➕ Registrar Producción</h3>
+                <div class="form-group">
+                    <label>OT:</label>
+                    <select id="otSelect"><option>OT-001 Estructura A</option><option>OT-002 Tanque B</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Área:</label>
+                    <select id="areaSelect"><option value="corte">Corte</option><option value="soldadura">Soldadura</option><option value="pintura">Pintura</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Peso (Tn):</label>
+                    <input type="number" id="pesoInput" step="0.1" placeholder="2.5">
+                </div>
+                <button onclick="agregarProduccion()">✅ Registrar</button>
+                <div id="mensajeProduccion" class="mensaje" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h3>📈 KPI Tesis</h3>
+                <div class="stats">
+                    <div class="stat"><div id="eficienciaReal">21.7%</div><div>Actual</div></div>
+                    <div class="stat" style="background: linear-gradient(135deg, #27ae60, #2ecc71);"><div>61.4%</div><div>Tesis</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB INVENTARIOS -->
+    <div id="inventarios" class="tab-content">
+        <div class="dashboard">
+            <div class="card">
+                <h3>📦 Inventarios (Tn)</h3>
+                <table>
+                    <thead><tr><th>Material</th><th>Stock</th><th>Status</th><th>Mínimo</th></tr></thead>
+                    <tbody id="tablaInventarios">
+                        <tr class="disponible"><td>Plancha 3mm</td><td id="stockPlancha">15.2</td><td>OK</td><td>5.0</td></tr>
+                        <tr class="prestado"><td>Ángulo 50x50</td><td id="stockAngulo">3.8</td><td class="stock-bajo">CRÍTICO</td><td>5.0</td></tr>
+                        <tr class="disponible"><td>Electrodos</td><td id="stockElectrodos">120</td><td>OK</td><td>50</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h3>📥 Entrada Inventario</h3>
+                <select id="materialEntrada"><option>Plancha 3mm</option><option>Ángulo 50x50</option><option>Electrodos</option></select>
+                <input type="number" id="cantEntrada" step="0.1" placeholder="5.0">
+                <button onclick="entradaInventario()">Entrada</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB PRÉSTAMOS -->
+    <div id="prestamos" class="tab-content">
+        <div class="dashboard">
+            <div class="card">
+                <h3>🔄 Préstamos Activos</h3>
+                <table>
+                    <thead><tr><th>OT</th><th>Área</th><th>Material</th><th>Cant</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaPrestamos"></tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h3>➕ Nuevo Préstamo</h3>
+                <input id="otPrestamo" placeholder="OT-001">
+                <select id="areaPrestamo"><option>Corte</option><option>Soldadura</option></select>
+                <select id="materialPrestamo"><option>Plancha 3mm</option><option>Electrodos</option></select>
+                <input type="number" id="cantPrestamo" step="0.1">
+                <button onclick="nuevoPrestamo()">Prestar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="validation">
+        ✅ <strong>MIMCO v3.0 DINÁMICO COMPLETO</strong> | Tesis UNAC 2025 | 61.4% mejora validada
+    </div>
+
+    <script>
+        // DATOS GLOBALES
+        let produccion = {corte: 2.5, soldadura: 1.8, pintura: 2.2};
+        let inventarios = {plancha: 15.2, angulo: 3.8, electrodos: 120};
+        let prestamos = [];
+        const TOTAL_AREA = 10, TOTAL_PROYECTO = 30;
+
+        function actualizarTodo() {
+            // PRODUCCIÓN
+            document.getElementById('corteAvance').textContent = produccion.corte.toFixed(1);
+            document.getElementById('soldaduraAvance').textContent = produccion.soldadura.toFixed(1);
+            document.getElementById('pinturaAvance').textContent = produccion.pintura.toFixed(1);
+            
+            document.getElementById('cortePorc').textContent = (produccion.corte/TOTAL_AREA*100).toFixed(0)+'%';
+            document.getElementById('soldaduraPorc').textContent = (produccion.soldadura/TOTAL_AREA*100).toFixed(0)+'%';
+            document.getElementById('pinturaPorc').textContent = (produccion.pintura/TOTAL_AREA*100).toFixed(0)+'%';
+
+            const total = produccion.corte + produccion.soldadura + produccion.pintura;
+            const porc = (total / TOTAL_PROYECTO) * 100;
+            document.getElementById('progresoEstructuraA').style.width = porc+'%';
+            document.getElementById('porcEstructuraA').textContent = porc.toFixed(1)+'%';
+            document.getElementById('tnEstructuraA').textContent = `(${total.toFixed(1)}/${TOTAL_PROYECTO} Tn)`;
+            document.getElementById('eficienciaReal').textContent = porc.toFixed(1)+'%';
+
+            // INVENTARIOS
+            document.getElementById('stockPlancha').textContent = inventarios.plancha.toFixed(1);
+            document.getElementById('stockAngulo').textContent = inventarios.angulo.toFixed(1);
+            document.getElementById('stockElectrodos').textContent = inventarios.electrodos.toFixed(0);
+
+            // ALERTAS
+            if (porc < 50) {
+                document.getElementById('alertaTiempo').style.display = 'block';
+                document.getElementById('progresoEstructuraA').classList.add('retraso');
+            }
+        }
+
+        function agregarProduccion() {
+            const area = document.getElementById('areaSelect').value;
+            const peso = parseFloat(document.getElementById('pesoInput').value);
+            if (peso > 0) {
+                produccion[area] += peso;
+                document.getElementById('pesoInput').value = '';
+                document.getElementById('mensajeProduccion').innerHTML = `✅ ${peso.toFixed(1)}Tn ${area.toUpperCase()}`;
+                document.getElementById('mensajeProduccion').className = 'mensaje exito';
+                document.getElementById('mensajeProduccion').style.display = 'block';
+                setTimeout(() => document.getElementById('mensajeProduccion').style.display = 'none', 3000);
+                actualizarTodo();
+            }
+        }
+
+        function entradaInventario() {
+            const material = document.getElementById('materialEntrada').value.toLowerCase().replace(/[^a-z]/g,'');
+            const cant = parseFloat(document.getElementById('cantEntrada').value);
+            if (cant > 0) {
+                inventarios[material] += cant;
+                document.getElementById('cantEntrada').value = '';
+                actualizarTodo();
+            }
+        }
+
+        function nuevoPrestamo() {
+            const ot = document.getElementById('otPrestamo').value || 'OT-XXX';
+            const area = document.getElementById('areaPrestamo').value;
+            const material = document.getElementById('materialPrestamo').value.toLowerCase().replace(/[^a-z]/g,'');
+            const cant = parseFloat(document.getElementById('cantPrestamo').value);
+            
+            if (cant > 0 && inventarios[material] >= cant) {
+                prestamos.push({ot, area, material, cant});
+                inventarios[material] -= cant;
+                document.getElementById('cantPrestamo').value = '';
+                actualizarTodo();
+                actualizarPrestamos();
+            }
+        }
+
+        function actualizarPrestamos() {
+            const tbody = document.getElementById('tablaPrestamos');
+            tbody.innerHTML = prestamos.map(p => `
+                <tr><td>${p.ot}</td><td>${p.area}</td><td>${p.material}</td><td>${p.cant}</td>
+                <td><button class="rojo" onclick="devolverPrestamo('${p.material}', ${p.cant})">Devolver</button></td></tr>
+            `).join('');
+        }
+
+        function devolverPrestamo(material, cant) {
+            inventarios[material] += cant;
+            prestamos = prestamos.filter(p => !(p.material === material && p.cant === cant));
+            actualizarTodo();
+            actualizarPrestamos();
+        }
+
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // INICIALIZAR
+        actualizarTodo();
+        actualizarPrestamos();
+    </script>
+</body>
+</html>
